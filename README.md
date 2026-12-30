@@ -9,6 +9,24 @@ PC. Push it back to return. No extra hardware, no account, just Python.
    Windows PC   ◀──   Linux (keyboard + mouse)   ──▶   MacBook
 ```
 
+*(In my video I call it "share km". It is the same app.)*
+
+## The problem
+
+This is my setup: a Windows PC, a Linux laptop and a MacBook. Claude runs on
+them, my videos render on one, and my video editing is open on another.
+
+To control all three I needed a separate mouse and keyboard for each, and I kept
+getting up and moving from one side to the other.
+
+Apps that share one mouse between computers already existed, but they did not
+work properly with my setup. So I built my own, in Python. Now I move my mouse
+across and it is on the other computer, and I can type there with the same
+keyboard.
+
+If you have a problem like this in your daily work, you can build an app for it
+too. And if it solves someone else's problem, you can earn from it.
+
 ## What you need
 
 - A **Linux** computer with the keyboard and mouse connected to it
