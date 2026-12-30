@@ -144,8 +144,8 @@ python3 server.py --left mac --right pc
 
 ## Good to know
 
-- **Tested on:** Pop!_OS 24.04 (COSMIC) as server and macOS 15 as client. The
-  Windows client has **not been tested on a real PC yet**, so please report problems.
+- **Tested on:** Pop!_OS 24.04 (COSMIC) as server, with macOS 15 and a Windows
+  PC as clients.
 - Edge switching needs a desktop with "layer shell": COSMIC, Sway, Hyprland or KDE.
 - No clipboard sharing or file dragging yet.
 - Windows programs running as administrator ignore input unless the client is
