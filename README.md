@@ -31,8 +31,10 @@ too. And if it solves someone else's problem, you can earn from it.
 
 - A **Linux** computer with the keyboard and mouse connected to it
 - A **Mac** and/or a **Windows** PC
-- [Tailscale](https://tailscale.com/download) on all of them (free for personal
-  use). It connects your computers and encrypts what you type.
+- A connection between them. **Recommended:**
+  [Tailscale](https://tailscale.com/download) on all of them (free for personal
+  use), which also encrypts what you type. **It is not required:** see
+  [Without Tailscale](#without-tailscale).
 
 ## Setup
 
@@ -82,6 +84,29 @@ Next time you can just double-click `start.command`.
 2. On this page press **Code → Download ZIP**, then extract it.
 3. Double-click **`start.bat`**, type the address and paste the token.
 
+## Without Tailscale
+
+EasyMouse also works over your normal home network (same router or Wi-Fi).
+
+1. On the Linux computer, find its local address (usually starts with `192.168.`):
+
+   ```bash
+   hostname -I
+   ```
+
+2. Start the server with that address:
+
+   ```bash
+   python3 server.py --bind 192.168.1.20
+   ```
+
+3. On the Mac or PC, type the same address when asked. If it saved an older
+   address, delete `.easymouse-server` in your home folder first.
+
+> **Warning:** without Tailscale **nothing is encrypted**. Someone else on the
+> same network could read what you type, including passwords, or change it. Only
+> do this on a network you trust, never on office, café or shared Wi-Fi.
+
 ## Using it
 
 | Do this | To control |
@@ -110,9 +135,10 @@ python3 server.py --left mac --right pc
 | Problem | Fix |
 |---|---|
 | Keyboard stuck on the other computer | Press Ctrl+Alt+Esc, or close the client there |
-| Client says `not connected` | Check the server is running and both computers are on Tailscale |
+| Client says `not connected` | Check the server is running, and that both computers are on Tailscale or the same network |
 | `server closed the connection` | Wrong token: delete `.easymouse-token` in your home folder and run again |
 | Typed the wrong address | Delete `.easymouse-server` in your home folder |
+| Server says `Tailscale is not running` | Start Tailscale, or use `--bind` as in [Without Tailscale](#without-tailscale) |
 | Server sees no keyboard | You skipped the `input` group step or did not log out |
 | Edges do nothing | Your desktop may not support it (GNOME does not). Use the hotkeys |
 
